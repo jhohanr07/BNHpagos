@@ -8,7 +8,7 @@
  */
 (function () {
   // Pega aquí la URL de tu implementación de Apps Script (termina en /exec)
-  var GAS_URL = 'https://script.google.com/macros/s/AKfycbyCmDYMETeULZBm8pM2l5t_mGflWBKN6fhqZHX94Jbgb_4fnnynB_Y6y58m9dczmsul/exec';
+  var GAS_URL = 'https://script.google.com/macros/s/AKfycbxqydmTpuwVd1ptasCq8JAv8rsvO1JVEbCwpPqd9aiJOmSUKEuR9oRYlSxmyRtCOA60/exec';
 
   function obtenerPin(fn) {
     var pin = sessionStorage.getItem('bnh_pin') || '';
