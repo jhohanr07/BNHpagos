@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -25,6 +24,14 @@
     --danger:      #c0392b;
     --danger-bg:   #fdecea;
     --radius:      16px;
+
+    /* === NUEVO: Variables de color para el tema navideño === */
+    --xmas-pine:       #0d4232;
+    --xmas-pine-light: #165b45;
+    --xmas-crimson:    #b91c1c;
+    --xmas-gold:       #d4a853;
+    --xmas-gold-soft:  #fcf6e8;
+    --xmas-border:     #e6dec8;
   }
   *{box-sizing:border-box;}
   body{
@@ -134,9 +141,312 @@
   footer{ text-align:center; margin-top:22px; font-size:11.5px; color:var(--gray); line-height:1.6; }
   footer a{ color:var(--teal); font-weight:700; text-decoration:none; }
   footer a:hover{ text-decoration:underline; }
+
+  /* =========================================================================
+     ESTILOS DEL BOX DE ALERTA NAVIDEÑO (VIGENTE EN DICIEMBRE)
+     ========================================================================= */
+  /* Fondo oscuro translúcido con desenfoque detrás de la alerta */
+  .xmas-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(11, 30, 26, 0.62);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    display: none; /* Oculto por defecto; JavaScript lo activa en diciembre */
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    opacity: 0;
+    transition: opacity 0.28s ease;
+  }
+  .xmas-overlay.activo {
+    display: flex;
+    opacity: 1;
+  }
+
+  /* Contenedor principal de la tarjeta navideña */
+  .xmas-modal {
+    width: 100%;
+    max-width: 480px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 24px 54px -12px rgba(9, 32, 24, 0.48), 0 0 0 1px rgba(212, 168, 83, 0.35);
+    transform: translateY(14px) scale(0.97);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+  }
+  .xmas-overlay.activo .xmas-modal {
+    transform: translateY(0) scale(1);
+  }
+
+  /* Franja festiva superior tricolor (rojo, dorado, verde pino) */
+  .xmas-ribbon {
+    height: 6px;
+    background: linear-gradient(90deg, var(--xmas-crimson) 0%, var(--xmas-gold) 50%, var(--xmas-pine-light) 100%);
+  }
+
+  /* Encabezado verde pino con decoración de copos vectoriales */
+  .xmas-header {
+    background: linear-gradient(135deg, var(--xmas-pine) 0%, var(--xmas-pine-light) 100%);
+    color: #ffffff;
+    padding: 24px 24px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Copos de nieve decorativos en el encabezado */
+  .xmas-snow-bg {
+    position: absolute;
+    right: -12px;
+    top: -14px;
+    width: 120px;
+    height: 120px;
+    opacity: 0.12;
+    pointer-events: none;
+    animation: xmasFloat 14s linear infinite;
+  }
+  @keyframes xmasFloat {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  /* Botón de cierre superior (X) con área táctil accesible */
+  .xmas-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
+  }
+  .xmas-close:hover {
+    background: rgba(255, 255, 255, 0.22);
+    transform: scale(1.05);
+  }
+  .xmas-close:focus-visible {
+    outline: 2px solid var(--xmas-gold);
+    outline-offset: 2px;
+  }
+
+  /* Etiqueta festiva dorada */
+  .xmas-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(212, 168, 83, 0.2);
+    border: 1px solid rgba(212, 168, 83, 0.55);
+    color: #fde68a;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .xmas-title {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0;
+    color: #ffffff;
+    padding-right: 28px;
+  }
+
+  /* Cuerpo del mensaje */
+  .xmas-body {
+    padding: 22px 24px 24px;
+  }
+
+  .xmas-intro {
+    margin: 0 0 16px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #2c3a40;
+  }
+  .xmas-intro strong {
+    color: var(--xmas-pine);
+    font-weight: 700;
+  }
+
+  /* Lista de horarios límite con tarjetas claras */
+  .xmas-list {
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .xmas-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--xmas-gold-soft);
+    border: 1px solid var(--xmas-border);
+    border-left: 4px solid var(--xmas-crimson);
+    border-radius: 11px;
+    font-size: 13.5px;
+    line-height: 1.48;
+    color: #1f2a30;
+  }
+  .xmas-list-icon {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    color: var(--xmas-crimson);
+  }
+
+  /* Nota aclaratoria inferior */
+  .xmas-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    background: #f4f7f8;
+    border: 1px solid #e1e8eb;
+    border-radius: 10px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #46565e;
+    margin-bottom: 20px;
+  }
+  .xmas-note svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    color: var(--teal);
+    margin-top: 1px;
+  }
+
+  /* Botón principal de confirmación del aviso */
+  .xmas-btn {
+    width: 100%;
+    min-height: 46px;
+    padding: 13px 18px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(135deg, var(--xmas-pine-light) 0%, var(--xmas-pine) 100%);
+    color: #ffffff;
+    font-family: 'Manrope', sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 10px 22px -10px rgba(13, 66, 50, 0.65);
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .xmas-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 26px -10px rgba(13, 66, 50, 0.75);
+  }
+  .xmas-btn:focus-visible {
+    outline: 3px solid var(--xmas-gold);
+    outline-offset: 2px;
+  }
+
+  /* Respeto de accesibilidad si el usuario prefiere reducir animaciones */
+  @media (prefers-reduced-motion: reduce) {
+    .xmas-snow-bg, .xmas-overlay, .xmas-modal {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
 </style>
 </head>
 <body>
+
+  <!-- =======================================================================
+       INICIO: BOX DE ALERTA NAVIDEÑO (SOLO VISIBLE EN DICIEMBRE)
+       ======================================================================= -->
+  <div id="xmasAlertOverlay" class="xmas-overlay" role="dialog" aria-modal="true" aria-labelledby="xmasAlertTitle">
+    <div class="xmas-modal">
+      <div class="xmas-ribbon"></div>
+
+      <div class="xmas-header">
+        <!-- Copo de nieve decorativo en SVG -->
+        <svg class="xmas-snow-bg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07M12 5l-2-2m2 2l2-2M12 19l-2 2m2-2l2 2M5 12l-2-2m2 2l-2 2M19 12l2-2m-2 2l2 2"/>
+        </svg>
+
+        <!-- Botón superior para cerrar -->
+        <button type="button" class="xmas-close" onclick="cerrarAlertaNavidad()" aria-label="Cerrar aviso">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+
+        <div class="xmas-badge">
+          <!-- Ícono estrella navideña -->
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l2.6 6.6L21 11l-6.4 2.4L12 20l-2.6-6.6L3 11l6.4-2.4L12 2z"/>
+          </svg>
+          Especial de Navidad
+        </div>
+
+        <h2 id="xmasAlertTitle" class="xmas-title">
+          ¡Felices fiestas! Aviso importante sobre claves de activación
+        </h2>
+      </div>
+
+      <div class="xmas-body">
+        <p class="xmas-intro">
+          Desde <strong>VIVA International Services LLC</strong> le deseamos una feliz Navidad. Para evitar interrupciones en su equipo, reporte el pago de su cuota a tiempo:
+        </p>
+
+        <ul class="xmas-list">
+          <li>
+            <svg class="xmas-list-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span><strong>Vencimientos en fin de semana:</strong> reportar a más tardar el viernes a las 12:00 a. m.</span>
+          </li>
+          <li>
+            <svg class="xmas-list-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15 15"></polyline>
+            </svg>
+            <span><strong>Vencimientos en feriados:</strong> reportar a más tardar a las 12:00 a. m. del último día hábil previo.</span>
+          </li>
+        </ul>
+
+        <div class="xmas-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span>Los reportes enviados en fines de semana o feriados se procesarán el siguiente día hábil en horario de oficina.</span>
+        </div>
+
+        <button type="button" id="btnEntendidoNavidad" class="xmas-btn" onclick="cerrarAlertaNavidad()">
+          Entendido, continuar al reporte
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- === FIN: BOX DE ALERTA NAVIDEÑO === -->
 
   <div class="wrap">
     <div class="brand">
@@ -305,6 +615,77 @@
   </div>
 
 <script>
+  /* =========================================================================
+     CONTROL AUTOMÁTICO DEL AVISO NAVIDEÑO (VIGENTE SOLO EN DICIEMBRE)
+     ========================================================================= */
+  // En JavaScript los meses van del 0 (enero) al 11 (diciembre).
+  const MES_VIGENCIA_AVISO = 11;
+
+  // Si algún día estás en otro mes y deseas probar el diseño, cambia false por true:
+  const FORZAR_VISTA_PREVIA = false;
+
+  // Si deseas que se muestre solo 1 vez por sesión de pestaña, cambia false por true:
+  const MOSTRAR_SOLO_UNA_VEZ_POR_SESION = false;
+
+  function inicializarAlertaNavidad() {
+    const fechaActual = new Date();
+    const esMesValido = (fechaActual.getMonth() === MES_VIGENCIA_AVISO) || FORZAR_VISTA_PREVIA;
+
+    if (!esMesValido) return;
+
+    if (MOSTRAR_SOLO_UNA_VEZ_POR_SESION && sessionStorage.getItem('avisoNavidadVisto') === '1') {
+      return;
+    }
+
+    const overlay = document.getElementById('xmasAlertOverlay');
+    const botonConfirmar = document.getElementById('btnEntendidoNavidad');
+
+    if (overlay) {
+      overlay.classList.add('activo');
+      // Bloquea el scroll de la página de fondo mientras la alerta está abierta
+      document.body.style.overflow = 'hidden';
+      // Coloca el foco en el botón principal para facilitar accesibilidad con teclado
+      if (botonConfirmar) botonConfirmar.focus();
+    }
+  }
+
+  function cerrarAlertaNavidad() {
+    const overlay = document.getElementById('xmasAlertOverlay');
+    if (!overlay) return;
+
+    overlay.classList.remove('activo');
+    // Restaura el desplazamiento normal de la página
+    document.body.style.overflow = '';
+
+    if (MOSTRAR_SOLO_UNA_VEZ_POR_SESION) {
+      sessionStorage.setItem('avisoNavidadVisto', '1');
+    }
+
+    // Lleva el cursor cómodamente al primer campo del formulario
+    const primerCampo = document.getElementById('nombre');
+    if (primerCampo) primerCampo.focus();
+  }
+
+  // Permite cerrar el aviso presionando la tecla Escape (buena práctica de UX)
+  document.addEventListener('keydown', function(evento) {
+    if (evento.key === 'Escape') {
+      const overlay = document.getElementById('xmasAlertOverlay');
+      if (overlay && overlay.classList.contains('activo')) {
+        cerrarAlertaNavidad();
+      }
+    }
+  });
+
+  // Permite cerrar haciendo clic fuera de la tarjeta blanca (sobre el fondo oscuro)
+  document.getElementById('xmasAlertOverlay').addEventListener('click', function(evento) {
+    if (evento.target === this) {
+      cerrarAlertaNavidad();
+    }
+  });
+
+  // Se ejecuta automáticamente apenas abre la página
+  document.addEventListener('DOMContentLoaded', inicializarAlertaNavidad);
+
   /* ===========================================================
      LÓGICA CONDICIONAL: etiqueta dinámica según método de pago
      - Zelle / Binance  -> "Titular de la cuenta de origen"
@@ -487,46 +868,46 @@
   const MAX_BYTES_POR_ARCHIVO = 5 * 1024 * 1024;   // 5 MB c/u
   const MAX_BYTES_TOTAL = 25 * 1024 * 1024;        // 25 MB en total
 
-function mostrarArchivo(input){
-  const field = document.getElementById('fileField');
-  const fname = document.getElementById('filename');
-  const archivos = input.files ? Array.from(input.files) : [];
+  function mostrarArchivo(input){
+    const field = document.getElementById('fileField');
+    const fname = document.getElementById('filename');
+    const archivos = input.files ? Array.from(input.files) : [];
 
-  if (archivos.length > MAX_ARCHIVOS){
-    input.value = '';
-    field.classList.remove('has-file');
-    fname.style.display = 'none';
-    Swal.fire({ icon:'warning', title:'Demasiados archivos',
-      text:'Puedes adjuntar máximo ' + MAX_ARCHIVOS + ' archivos por envío.',
-      confirmButtonColor:'#016589', confirmButtonText:'Entendido' });
-    return;
-  }
+    if (archivos.length > MAX_ARCHIVOS){
+      input.value = '';
+      field.classList.remove('has-file');
+      fname.style.display = 'none';
+      Swal.fire({ icon:'warning', title:'Demasiados archivos',
+        text:'Puedes adjuntar máximo ' + MAX_ARCHIVOS + ' archivos por envío.',
+        confirmButtonColor:'#016589', confirmButtonText:'Entendido' });
+      return;
+    }
 
-  const muyGrande = archivos.find(f => f.size > MAX_BYTES_POR_ARCHIVO);
-  const total = archivos.reduce((s, f) => s + f.size, 0);
-  if (muyGrande || total > MAX_BYTES_TOTAL){
-    input.value = '';
-    field.classList.remove('has-file');
-    fname.style.display = 'none';
-    Swal.fire({ icon:'warning', title:'Archivos muy pesados',
-      text: muyGrande
-        ? 'El archivo "' + muyGrande.name + '" supera los 5MB.'
-        : 'El peso total de los archivos supera los 25MB.',
-      confirmButtonColor:'#016589', confirmButtonText:'Entendido' });
-    return;
-  }
+    const muyGrande = archivos.find(f => f.size > MAX_BYTES_POR_ARCHIVO);
+    const total = archivos.reduce((s, f) => s + f.size, 0);
+    if (muyGrande || total > MAX_BYTES_TOTAL){
+      input.value = '';
+      field.classList.remove('has-file');
+      fname.style.display = 'none';
+      Swal.fire({ icon:'warning', title:'Archivos muy pesados',
+        text: muyGrande
+          ? 'El archivo "' + muyGrande.name + '" supera los 5MB.'
+          : 'El peso total de los archivos supera los 25MB.',
+        confirmButtonColor:'#016589', confirmButtonText:'Entendido' });
+      return;
+    }
 
-  if (archivos.length > 0){
-    field.classList.add('has-file');
-    fname.style.display = 'block';
-    fname.textContent = archivos.length === 1
-      ? archivos[0].name
-      : archivos.length + ' archivos seleccionados: ' + archivos.map(f => f.name).join(', ');
-  } else {
-    field.classList.remove('has-file');
-    fname.style.display = 'none';
+    if (archivos.length > 0){
+      field.classList.add('has-file');
+      fname.style.display = 'block';
+      fname.textContent = archivos.length === 1
+        ? archivos[0].name
+        : archivos.length + ' archivos seleccionados: ' + archivos.map(f => f.name).join(', ');
+    } else {
+      field.classList.remove('has-file');
+      fname.style.display = 'none';
+    }
   }
-}
 
   /* Lee un único archivo del navegador y lo convierte a base64 (Promise) */
   function leerArchivoComoBase64(file){
@@ -609,149 +990,151 @@ function mostrarArchivo(input){
     return faltantes;
   }
 
- function enviarFormulario(e){
-  e.preventDefault();
-  document.getElementById('mensaje').className = '';
+  function enviarFormulario(e){
+    e.preventDefault();
+    document.getElementById('mensaje').className = '';
 
-  const camposFaltantes = obtenerCamposFaltantes();
-  if (camposFaltantes.length > 0) {
-    Swal.fire({
-      icon: 'warning',
-      title: 'Faltan datos por completar',
-      html: 'Por favor completa los siguientes campos:<br><br>• ' + camposFaltantes.join('<br>• '),
-      confirmButtonColor: '#016589',
-      confirmButtonText: 'Entendido'
-    });
-    return;
-  }
-
-  const fileInput = document.getElementById('comprobante');
-  const archivosSeleccionados = Array.from(fileInput.files);
-
-  if (archivosSeleccionados.length > MAX_ARCHIVOS){
-    mostrarMensaje('Máximo ' + MAX_ARCHIVOS + ' archivos por envío.', 'error');
-    return;
-  }
-  if (archivosSeleccionados.some(f => f.size > MAX_BYTES_POR_ARCHIVO)){
-    mostrarMensaje('Cada archivo debe pesar máximo 5MB.', 'error');
-    return;
-  }
-
-  const telefonoInput = document.getElementById('telefono');
-  const telefonoRegex = /^\+58\d{10}$/;
-  if(!telefonoRegex.test(telefonoInput.value.trim())){
-    mostrarMensaje('El teléfono debe tener el formato +58 seguido del código y número (Ej: +584121234567).', 'error');
-    telefonoInput.focus();
-    return;
-  }
-
-  const selMoneda = document.getElementById('tipoPago');
-  const moneda = selMoneda.options[selMoneda.selectedIndex]
-    ? selMoneda.options[selMoneda.selectedIndex].getAttribute('data-moneda')
-    : '';
-
-  const rifInput = document.getElementById('rif');
-  const rifVisible = document.getElementById('rifField').style.display !== 'none';
-  const rifFile = rifVisible && rifInput.files && rifInput.files[0] ? rifInput.files[0] : null;
-
-  setCargando(true);
-
-  const lecturasComprobantes = Promise.all(archivosSeleccionados.map(leerArchivoComoBase64));
-  const lecturaRif = rifFile ? leerArchivoComoBase64(rifFile) : Promise.resolve(null);
-
-  Promise.all([lecturasComprobantes, lecturaRif])
-    .then(function(resultados){
-      const comprobantes = resultados[0];
-      const rifLeido = resultados[1];
-
-      const formData = {
-        nombre: document.getElementById('nombre').value,
-        fechaPago: document.getElementById('fechaPago').value,
-        conceptoPago: document.getElementById('conceptoPago').value,
-        tipoPago: document.getElementById('tipoPago').value,
-        moneda: moneda,
-        montoManual: document.getElementById('monto').value,
-        titular: document.getElementById('titular').value,
-        correo: document.getElementById('correo').value,
-        telefono: telefonoInput.value.trim(),
-        vendedor: document.getElementById('vendedor').value,
-        comentario: document.getElementById('conceptoPago').value === 'Servicio Técnico'
-          ? document.getElementById('comentario').value.trim().substring(0, MAX_COMENTARIO)
-          : '',
-        archivos: comprobantes,
-        nombreArchivoRif: rifLeido ? rifLeido.nombreArchivo : '',
-        archivoRifBase64: rifLeido ? rifLeido.archivoBase64 : ''
-      };
-
-      try {
-        if (typeof google !== 'undefined' && google.script){
-          google.script.run
-            .withSuccessHandler(onSuccess)
-            .withFailureHandler(onError)
-            .procesarFormulario(formData);
-        } else {
-          setTimeout(() => onSuccess({success:true, guardados: comprobantes.length, total: comprobantes.length, duplicados: []}), 1500);
-        }
-      } catch (errEnvio) {
-        console.error('❌ Error al enviar al servidor:', errEnvio);
-        setCargando(false);
-        mostrarMensaje('Error al enviar: ' + errEnvio.message, 'error');
-      }
-    })
-    .catch(function(err){
-      console.error('❌ Error al leer los archivos:', err);
-      setCargando(false);
-      mostrarMensaje('Error al leer los archivos: ' + (err && err.message ? err.message : err), 'error');
-    });
-}
-function onSuccess(respuesta){
-  setCargando(false);
-
-  // Todos los adjuntos eran duplicados: no se guardó nada
-  if (respuesta.duplicado) {
-    Swal.fire({
-      icon: 'error',
-      title: 'Pago duplicado',
-      text: 'Error: Pago duplicado. La(s) referencia(s) N° ' + respuesta.referencia + ' ya fue(ron) registrada(s) previamente.',
-      confirmButtonColor: '#016589',
-      confirmButtonText: 'Entendido'
-    });
-    mostrarMensaje('Estos comprobantes ya fueron reportados anteriormente (Ref. ' + respuesta.referencia + ').', 'error');
-    return;
-  }
-
-  if(respuesta.success){
-    document.getElementById('pagoForm').reset();
-    document.getElementById('fileField').classList.remove('has-file');
-    document.getElementById('filename').style.display = 'none';
-    actualizarEtiquetaTitular();
-    toggleMontoField();
-    toggleVendedorField();
-    toggleRifField();
-    toggleComentarioField();
-
-    const dups = respuesta.duplicados || [];
-    if (dups.length > 0) {
+    const camposFaltantes = obtenerCamposFaltantes();
+    if (camposFaltantes.length > 0) {
       Swal.fire({
-        icon: 'info',
-        title: 'Pago reportado parcialmente',
-        html: 'Se guardaron <b>' + respuesta.guardados + '</b> de ' + respuesta.total + ' comprobantes.<br><br>' +
-              'Se omitieron por estar duplicados (Ref.): ' + dups.join(', '),
+        icon: 'warning',
+        title: 'Faltan datos por completar',
+        html: 'Por favor completa los siguientes campos:<br><br>• ' + camposFaltantes.join('<br>• '),
         confirmButtonColor: '#016589',
         confirmButtonText: 'Entendido'
       });
+      return;
     }
-    const n = respuesta.guardados || 1;
-    mostrarMensaje('¡Pago reportado con éxito! Hemos guardado ' + n + (n === 1 ? ' comprobante.' : ' comprobantes.'), 'exito');
-  } else {
-    mostrarMensaje('Ocurrió un error al guardar: ' + respuesta.error, 'error');
+
+    const fileInput = document.getElementById('comprobante');
+    const archivosSeleccionados = Array.from(fileInput.files);
+
+    if (archivosSeleccionados.length > MAX_ARCHIVOS){
+      mostrarMensaje('Máximo ' + MAX_ARCHIVOS + ' archivos por envío.', 'error');
+      return;
+    }
+    if (archivosSeleccionados.some(f => f.size > MAX_BYTES_POR_ARCHIVO)){
+      mostrarMensaje('Cada archivo debe pesar máximo 5MB.', 'error');
+      return;
+    }
+
+    const telefonoInput = document.getElementById('telefono');
+    const telefonoRegex = /^\+58\d{10}$/;
+    if(!telefonoRegex.test(telefonoInput.value.trim())){
+      mostrarMensaje('El teléfono debe tener el formato +58 seguido del código y número (Ej: +584121234567).', 'error');
+      telefonoInput.focus();
+      return;
+    }
+
+    const selMoneda = document.getElementById('tipoPago');
+    const moneda = selMoneda.options[selMoneda.selectedIndex]
+      ? selMoneda.options[selMoneda.selectedIndex].getAttribute('data-moneda')
+      : '';
+
+    const rifInput = document.getElementById('rif');
+    const rifVisible = document.getElementById('rifField').style.display !== 'none';
+    const rifFile = rifVisible && rifInput.files && rifInput.files[0] ? rifInput.files[0] : null;
+
+    setCargando(true);
+
+    const lecturasComprobantes = Promise.all(archivosSeleccionados.map(leerArchivoComoBase64));
+    const lecturaRif = rifFile ? leerArchivoComoBase64(rifFile) : Promise.resolve(null);
+
+    Promise.all([lecturasComprobantes, lecturaRif])
+      .then(function(resultados){
+        const comprobantes = resultados[0];
+        const rifLeido = resultados[1];
+
+        const formData = {
+          nombre: document.getElementById('nombre').value,
+          fechaPago: document.getElementById('fechaPago').value,
+          conceptoPago: document.getElementById('conceptoPago').value,
+          tipoPago: document.getElementById('tipoPago').value,
+          moneda: moneda,
+          montoManual: document.getElementById('monto').value,
+          titular: document.getElementById('titular').value,
+          correo: document.getElementById('correo').value,
+          telefono: telefonoInput.value.trim(),
+          vendedor: document.getElementById('vendedor').value,
+          comentario: document.getElementById('conceptoPago').value === 'Servicio Técnico'
+            ? document.getElementById('comentario').value.trim().substring(0, MAX_COMENTARIO)
+            : '',
+          archivos: comprobantes,
+          nombreArchivoRif: rifLeido ? rifLeido.nombreArchivo : '',
+          archivoRifBase64: rifLeido ? rifLeido.archivoBase64 : ''
+        };
+
+        try {
+          if (typeof google !== 'undefined' && google.script){
+            google.script.run
+              .withSuccessHandler(onSuccess)
+              .withFailureHandler(onError)
+              .procesarFormulario(formData);
+          } else {
+            setTimeout(() => onSuccess({success:true, guardados: comprobantes.length, total: comprobantes.length, duplicados: []}), 1500);
+          }
+        } catch (errEnvio) {
+          console.error('❌ Error al enviar al servidor:', errEnvio);
+          setCargando(false);
+          mostrarMensaje('Error al enviar: ' + errEnvio.message, 'error');
+        }
+      })
+      .catch(function(err){
+        console.error('❌ Error al leer los archivos:', err);
+        setCargando(false);
+        mostrarMensaje('Error al leer los archivos: ' + (err && err.message ? err.message : err), 'error');
+      });
   }
-}
-function onError(error){
-  console.error('❌ Error de conexión con el servidor:', error);
-  setCargando(false);
-  mostrarMensaje('Hubo un problema de conexión. Intenta nuevamente.', 'error');
-}
+
+  function onSuccess(respuesta){
+    setCargando(false);
+
+    // Todos los adjuntos eran duplicados: no se guardó nada
+    if (respuesta.duplicado) {
+      Swal.fire({
+        icon: 'error',
+        title: 'Pago duplicado',
+        text: 'Error: Pago duplicado. La(s) referencia(s) N° ' + respuesta.referencia + ' ya fue(ron) registrada(s) previamente.',
+        confirmButtonColor: '#016589',
+        confirmButtonText: 'Entendido'
+      });
+      mostrarMensaje('Estos comprobantes ya fueron reportados anteriormente (Ref. ' + respuesta.referencia + ').', 'error');
+      return;
+    }
+
+    if(respuesta.success){
+      document.getElementById('pagoForm').reset();
+      document.getElementById('fileField').classList.remove('has-file');
+      document.getElementById('filename').style.display = 'none';
+      actualizarEtiquetaTitular();
+      toggleMontoField();
+      toggleVendedorField();
+      toggleRifField();
+      toggleComentarioField();
+
+      const dups = respuesta.duplicados || [];
+      if (dups.length > 0) {
+        Swal.fire({
+          icon: 'info',
+          title: 'Pago reportado parcialmente',
+          html: 'Se guardaron <b>' + respuesta.guardados + '</b> de ' + respuesta.total + ' comprobantes.<br><br>' +
+                'Se omitieron por estar duplicados (Ref.): ' + dups.join(', '),
+          confirmButtonColor: '#016589',
+          confirmButtonText: 'Entendido'
+        });
+      }
+      const n = respuesta.guardados || 1;
+      mostrarMensaje('¡Pago reportado con éxito! Hemos guardado ' + n + (n === 1 ? ' comprobante.' : ' comprobantes.'), 'exito');
+    } else {
+      mostrarMensaje('Ocurrió un error al guardar: ' + respuesta.error, 'error');
+    }
+  }
+
+  function onError(error){
+    console.error('❌ Error de conexión con el servidor:', error);
+    setCargando(false);
+    mostrarMensaje('Hubo un problema de conexión. Intenta nuevamente.', 'error');
+  }
 </script>
 </body>
 </html>
